@@ -441,7 +441,6 @@ function TickerTape() {
   );
 }
 
-// ── HERO SECTION ──────────────────────────────────────────────────────────
 function HeroSection({ scrollTo }) {
   const isMobile = useIsMobile();
   const [typed, setTyped] = useState("");
@@ -450,56 +449,274 @@ function HeroSection({ scrollTo }) {
   useEffect(() => {
     const tick = setInterval(() => {
       const word = TYPED_WORDS[wi.current];
-      if (!del.current) { ci.current++; setTyped(word.slice(0, ci.current)); if (ci.current === word.length) del.current = true; }
-      else { ci.current--; setTyped(word.slice(0, ci.current)); if (ci.current === 0) { del.current = false; wi.current = (wi.current + 1) % TYPED_WORDS.length; } }
+      if (!del.current) {
+        ci.current++;
+        setTyped(word.slice(0, ci.current));
+        if (ci.current === word.length) del.current = true;
+      } else {
+        ci.current--;
+        setTyped(word.slice(0, ci.current));
+        if (ci.current === 0) {
+          del.current = false;
+          wi.current = (wi.current + 1) % TYPED_WORDS.length;
+        }
+      }
     }, 100);
     return () => clearInterval(tick);
   }, []);
 
-  return (
-    <section id="about" style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: isMobile ? "100px 20px 60px" : "120px 40px 60px", position: "relative", overflow: "hidden" }}>
-      {/* Glow orbs */}
-      <div style={{ position: "absolute", top: "15%", left: "5%", width: isMobile ? 250 : 500, height: isMobile ? 250 : 500, borderRadius: "50%", background: `radial-gradient(circle, ${T.violet}14 0%, transparent 70%)`, pointerEvents: "none", animation: "pulse 4s ease-in-out infinite" }} />
-      <div style={{ position: "absolute", bottom: "10%", right: "5%", width: isMobile ? 200 : 400, height: isMobile ? 200 : 400, borderRadius: "50%", background: `radial-gradient(circle, ${T.magenta}10 0%, transparent 70%)`, pointerEvents: "none", animation: "pulse 5s ease-in-out infinite 1s" }} />
+  // ── MOBILE LAYOUT ────────────────────────────────────────────────────────
+  if (isMobile) {
+    return (
+      <section id="about" style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "100px 24px 60px",
+        position: "relative",
+        overflow: "hidden",
+        textAlign: "center",
+      }}>
+        {/* Glow orbs */}
+        <div style={{ position: "absolute", top: "10%", left: "0%", width: 280, height: 280, borderRadius: "50%", background: `radial-gradient(circle, ${T.violet}14 0%, transparent 70%)`, pointerEvents: "none", animation: "pulse 4s ease-in-out infinite" }} />
+        <div style={{ position: "absolute", bottom: "10%", right: "0%", width: 220, height: 220, borderRadius: "50%", background: `radial-gradient(circle, ${T.magenta}10 0%, transparent 70%)`, pointerEvents: "none", animation: "pulse 5s ease-in-out infinite 1s" }} />
+        {/* Scanline */}
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", opacity: 0.03 }}>
+          <div style={{ position: "absolute", width: "100%", height: 2, background: `linear-gradient(transparent, ${T.cyan}, transparent)`, animation: "scanline 6s linear infinite" }} />
+        </div>
 
-      {/* Scanline */}
+        <div style={{ position: "relative", zIndex: 1, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 0 }}>
+
+          {/* ① NAME */}
+          <h1 style={{ fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: "clamp(42px,12vw,64px)", lineHeight: 1.05, marginBottom: 2, color: T.white }}>
+            Abdul
+          </h1>
+          <h1 style={{ fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: "clamp(42px,12vw,64px)", lineHeight: 1.05, marginBottom: 20 }}>
+            <GlitchText>Hakeem</GlitchText>
+          </h1>
+
+          {/* ② OPEN TO INTERNSHIPS BADGE */}
+          <div style={{
+            display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 28,
+            background: `linear-gradient(135deg, ${T.violet}18, ${T.magenta}10)`,
+            border: `1px solid ${T.violet}44`, borderRadius: 99, padding: "7px 18px",
+            animation: "border-glow 3s ease-in-out infinite",
+          }}>
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: T.green, boxShadow: `0 0 10px ${T.green}`, display: "inline-block" }} />
+            <span style={{ fontSize: 11, fontFamily: "'JetBrains Mono',monospace", color: T.violet, letterSpacing: "0.14em" }}>
+              OPEN TO INTERNSHIPS
+            </span>
+          </div>
+
+          {/* ③ PROFILE PHOTO — bigger, centered */}
+          <div style={{ position: "relative", width: 280, height: 280, marginBottom: 28, animation: "float 6s ease-in-out infinite" }}>
+            {/* Orbit rings */}
+            <div style={{ position: "absolute", inset: -20, borderRadius: "50%", border: `1px solid ${T.violet}30`, animation: "spin 15s linear infinite" }} />
+            <div style={{ position: "absolute", inset: -36, borderRadius: "50%", border: `1px dashed ${T.magenta}20`, animation: "spin 25s linear infinite reverse" }} />
+            {/* Orbiting dots */}
+            {[T.violet, T.cyan, T.amber, T.magenta].map((color, i) => (
+              <div key={i} style={{
+                position: "absolute", top: "50%", left: "50%",
+                width: 8, height: 8, borderRadius: "50%",
+                background: color, boxShadow: `0 0 10px ${color}`,
+                marginLeft: -4, marginTop: -4,
+                animation: `orbit ${4 + i * 1.5}s linear infinite`,
+                animationDelay: `${i * 0.8}s`,
+                transformOrigin: "0 0",
+              }} />
+            ))}
+            {/* Profile circle */}
+            <div style={{
+              position: "absolute", inset: 0, borderRadius: "50%",
+              background: `linear-gradient(135deg, ${T.violet}22, ${T.magenta}18, ${T.cyan}12)`,
+              border: `2px solid ${T.violet}55`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              boxShadow: `0 0 60px ${T.violet}44, inset 0 0 40px ${T.violet}11`,
+            }}>
+              <img
+                src="/image.jpeg"
+                alt="Abdul Hakeem"
+                style={{
+                  width: 240,
+                  height: 240,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  objectPosition: "top",
+                  border: `3px solid ${T.violet}88`,
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Name plate card */}
+          <NeonCard glow={T.violet} style={{ padding: "12px 24px", textAlign: "center", marginBottom: 32, width: "100%", maxWidth: 320 }}>
+            <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: 15, color: T.white }}>Abdul Hakeem A</div>
+            <div style={{ fontSize: 11, color: T.muted, fontFamily: "'JetBrains Mono',monospace", marginTop: 3 }}>Sri Eshwar College of Engineering</div>
+            <div style={{ fontSize: 10, color: T.violet, fontFamily: "'JetBrains Mono',monospace", marginTop: 2, letterSpacing: "0.08em" }}>B.E EEE · 2024–2028</div>
+          </NeonCard>
+
+          {/* ④ TYPED ROLE */}
+          <div style={{ fontSize: 16, fontFamily: "'JetBrains Mono',monospace", color: T.cyan, marginBottom: 16, height: 26, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
+            <span style={{ color: T.white }}>// </span>
+            {typed}
+            <span style={{ width: 2, height: "1.1em", background: T.cyan, display: "inline-block", animation: "blink 0.8s step-end infinite" }} />
+          </div>
+
+          {/* ⑤ ABOUT / BIO */}
+          <p style={{ lineHeight: 1.85, color: "#6b7db3", fontSize: 14, marginBottom: 32, maxWidth: 360, textAlign: "center" }}>
+            Aspiring VLSI Engineer and EEE student at Sri Eshwar College of Engineering. Passionate about RTL Design, Verilog HDL, Digital Electronics, FPGA Development and Semiconductor Technology.
+          </p>
+
+          {/* ⑥ CTA BUTTONS */}
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 40, justifyContent: "center", width: "100%" }}>
+            <a
+              href="https://drive.google.com/file/d/1cmnYJTQfNyaIeKk7_wixxoWsoNOHYYwv/view?usp=drivesdk"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                flex: 1, minWidth: 140, maxWidth: 200,
+                padding: "13px 20px", borderRadius: 12,
+                background: GRAD.primary, color: "#fff",
+                textDecoration: "none", fontSize: 13, fontWeight: 700,
+                fontFamily: "'JetBrains Mono',monospace",
+                boxShadow: `0 0 28px ${T.violet}55`,
+                textAlign: "center", display: "block",
+                transition: "all 0.3s",
+              }}
+            >
+              ⬇ Resume
+            </a>
+            <button
+              onClick={() => scrollTo("Contact")}
+              style={{
+                flex: 1, minWidth: 140, maxWidth: 200,
+                padding: "13px 20px", borderRadius: 12, cursor: "pointer",
+                background: "transparent",
+                border: `1px solid ${T.cyan}55`, color: T.cyan,
+                fontSize: 13, fontWeight: 700,
+                fontFamily: "'JetBrains Mono',monospace",
+                transition: "all 0.3s",
+              }}
+            >
+              Contact Me →
+            </button>
+          </div>
+
+          {/* ⑦ STATS */}
+          <div style={{ display: "flex", gap: 0, width: "100%", maxWidth: 340, justifyContent: "center" }}>
+            {HERO_STATS.map(([value, label], i) => (
+              <div key={label} style={{
+                flex: 1,
+                borderRight: i < HERO_STATS.length - 1 ? `1px solid ${T.violet}18` : "none",
+                paddingRight: 12, paddingLeft: i > 0 ? 12 : 0,
+                textAlign: "center",
+              }}>
+                <div style={{
+                  fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: 24,
+                  background: i % 2 === 0 ? GRAD.primary : GRAD.cyber,
+                  WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+                  lineHeight: 1,
+                }}>
+                  {value}
+                </div>
+                <div style={{ fontSize: 9, color: T.muted, letterSpacing: "0.08em", marginTop: 4 }}>{label}</div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+
+        {/* Scroll cue */}
+        <div style={{ position: "absolute", bottom: 20, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 5, opacity: 0.4, zIndex: 1 }}>
+          <span style={{ fontSize: 8, fontFamily: "'JetBrains Mono',monospace", letterSpacing: "0.2em", color: T.muted }}>SCROLL</span>
+          <div style={{ width: 1, height: 28, background: `linear-gradient(to bottom, ${T.violet}, transparent)` }} />
+        </div>
+      </section>
+    );
+  }
+
+  // ── DESKTOP LAYOUT ───────────────────────────────────────────────────────
+  return (
+    <section id="about" style={{
+      minHeight: "100vh",
+      display: "flex",
+      alignItems: "center",
+      padding: "120px 40px 60px",
+      position: "relative",
+      overflow: "hidden",
+    }}>
+      {/* Glow orbs */}
+      <div style={{ position: "absolute", top: "15%", left: "5%", width: 500, height: 500, borderRadius: "50%", background: `radial-gradient(circle, ${T.violet}14 0%, transparent 70%)`, pointerEvents: "none", animation: "pulse 4s ease-in-out infinite" }} />
+      <div style={{ position: "absolute", bottom: "10%", right: "5%", width: 400, height: 400, borderRadius: "50%", background: `radial-gradient(circle, ${T.magenta}10 0%, transparent 70%)`, pointerEvents: "none", animation: "pulse 5s ease-in-out infinite 1s" }} />
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", opacity: 0.03 }}>
         <div style={{ position: "absolute", width: "100%", height: 2, background: `linear-gradient(transparent, ${T.cyan}, transparent)`, animation: "scanline 6s linear infinite" }} />
       </div>
 
       <div style={{
         maxWidth: 1200, width: "100%", margin: "0 auto",
-        // KEY FIX: single column on mobile, two columns on desktop
-        display: "grid",
-        gridTemplateColumns: isMobile ? "1fr" : "1.1fr 0.9fr",
-        gap: isMobile ? 48 : 80,
-        alignItems: "center",
-        position: "relative", zIndex: 1,
+        display: "grid", gridTemplateColumns: "1.1fr 0.9fr",
+        gap: 80, alignItems: "center", position: "relative", zIndex: 1,
       }}>
 
-        {/* Profile photo — shows FIRST on mobile (order: -1) */}
-        <div style={{
-          display: "flex", flexDirection: "column", alignItems: "center", gap: 20,
-          animation: "float 6s ease-in-out infinite",
-          order: isMobile ? -1 : 1,   // ← photo on top on mobile
-        }}>
-          <div style={{ position: "relative", width: isMobile ? 220 : 320, height: isMobile ? 220 : 320 }}>
-            {/* Orbit rings */}
-            <div style={{ position: "absolute", inset: -20, borderRadius: "50%", border: `1px solid ${T.violet}22`, animation: "spin 15s linear infinite" }} />
-            <div style={{ position: "absolute", inset: -36, borderRadius: "50%", border: `1px dashed ${T.magenta}18`, animation: "spin 25s linear infinite reverse" }} />
-            {/* Orbiting dots */}
-            {[T.violet, T.cyan, T.amber, T.magenta].map((color, i) => (
-              <div key={i} style={{ position: "absolute", top: "50%", left: "50%", width: 8, height: 8, borderRadius: "50%", background: color, boxShadow: `0 0 10px ${color}`, marginLeft: -4, marginTop: -4, animation: `orbit ${4 + i * 1.5}s linear infinite`, animationDelay: `${i * 0.8}s`, transformOrigin: "0 0" }} />
+        {/* LEFT: Text */}
+        <div>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 28, background: `linear-gradient(135deg, ${T.violet}18, ${T.magenta}10)`, border: `1px solid ${T.violet}44`, borderRadius: 99, padding: "6px 16px", animation: "border-glow 3s ease-in-out infinite" }}>
+            <span style={{ width: 7, height: 7, borderRadius: "50%", background: T.green, boxShadow: `0 0 10px ${T.green}`, display: "inline-block" }} />
+            <span style={{ fontSize: 11, fontFamily: "'JetBrains Mono',monospace", color: T.violet, letterSpacing: "0.14em" }}>OPEN TO INTERNSHIPS</span>
+          </div>
+
+          <h1 style={{ fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: "clamp(42px,5.5vw,72px)", lineHeight: 1.05, marginBottom: 4, color: T.white }}>Abdul</h1>
+          <h1 style={{ fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: "clamp(42px,5.5vw,72px)", lineHeight: 1.05, marginBottom: 24 }}><GlitchText>Hakeem</GlitchText></h1>
+
+          <div style={{ fontSize: "clamp(16px,2vw,20px)", fontFamily: "'JetBrains Mono',monospace", color: T.cyan, marginBottom: 20, height: 30, display: "flex", alignItems: "center", gap: 4 }}>
+            <span style={{ color: T.white }}>// </span>{typed}
+            <span style={{ width: 2, height: "1.1em", background: T.cyan, display: "inline-block", animation: "blink 0.8s step-end infinite" }} />
+          </div>
+
+          <p style={{ maxWidth: 480, lineHeight: 1.8, color: "#6b7db3", fontSize: 14.5, marginBottom: 40 }}>
+            Aspiring VLSI Engineer and EEE student at Sri Eshwar College of Engineering. Passionate about RTL Design, Verilog HDL, Digital Electronics, FPGA Development and Semiconductor Technology.
+          </p>
+
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 52 }}>
+            <a href="https://drive.google.com/file/d/1cmnYJTQfNyaIeKk7_wixxoWsoNOHYYwv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"
+              style={{ padding: "13px 30px", borderRadius: 12, background: GRAD.primary, color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700, fontFamily: "'JetBrains Mono',monospace", boxShadow: `0 0 30px ${T.violet}55`, transition: "all 0.3s", display: "inline-block" }}
+              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = `0 0 50px ${T.magenta}77`; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = `0 0 30px ${T.violet}55`; }}
+            >⬇ Download Resume</a>
+            <button onClick={() => scrollTo("Contact")}
+              style={{ padding: "13px 30px", borderRadius: 12, cursor: "pointer", background: "transparent", border: `1px solid ${T.cyan}44`, color: T.cyan, fontSize: 13, fontWeight: 700, fontFamily: "'JetBrains Mono',monospace", transition: "all 0.3s" }}
+              onMouseEnter={e => { e.currentTarget.style.background = `${T.cyan}12`; e.currentTarget.style.borderColor = T.cyan; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = `${T.cyan}44`; }}
+            >Contact Me →</button>
+          </div>
+
+          <div style={{ display: "flex", gap: 0 }}>
+            {HERO_STATS.map(([value, label], i) => (
+              <div key={label} style={{ flex: 1, borderRight: i < HERO_STATS.length - 1 ? `1px solid ${T.violet}18` : "none", paddingRight: 20, paddingLeft: i > 0 ? 20 : 0 }}>
+                <div style={{ fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: 28, background: i % 2 === 0 ? GRAD.primary : GRAD.cyber, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: 1 }}>{value}</div>
+                <div style={{ fontSize: 10, color: T.muted, letterSpacing: "0.1em", marginTop: 4 }}>{label}</div>
+              </div>
             ))}
-            {/* Profile circle */}
-            <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `linear-gradient(135deg, ${T.violet}22, ${T.magenta}18, ${T.cyan}12)`, border: `2px solid ${T.violet}44`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 60px ${T.violet}33` }}>
-              <img src="/image.jpeg" alt="Abdul Hakeem" style={{ width: isMobile ? 180 : 270, height: isMobile ? 180 : 270, borderRadius: "50%", objectFit: "cover", border: `2px solid ${T.violet}` }} />
+          </div>
+        </div>
+
+        {/* RIGHT: Photo */}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20, animation: "float 6s ease-in-out infinite" }}>
+          <div style={{ position: "relative", width: 340, height: 340 }}>
+            <div style={{ position: "absolute", inset: -24, borderRadius: "50%", border: `1px solid ${T.violet}22`, animation: "spin 15s linear infinite" }} />
+            <div style={{ position: "absolute", inset: -42, borderRadius: "50%", border: `1px dashed ${T.magenta}18`, animation: "spin 25s linear infinite reverse" }} />
+            {[T.violet, T.cyan, T.amber, T.magenta].map((color, i) => (
+              <div key={i} style={{ position: "absolute", top: "50%", left: "50%", width: 10, height: 10, borderRadius: "50%", background: color, boxShadow: `0 0 12px ${color}`, marginLeft: -5, marginTop: -5, animation: `orbit ${4 + i * 1.5}s linear infinite`, animationDelay: `${i * 0.8}s`, transformOrigin: "0 0" }} />
+            ))}
+            <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `linear-gradient(135deg, ${T.violet}22, ${T.magenta}18, ${T.cyan}12)`, border: `2px solid ${T.violet}55`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 70px ${T.violet}44` }}>
+              <img src="/image.jpeg" alt="Abdul Hakeem" style={{ width: 300, height: 300, borderRadius: "50%", objectFit: "cover", objectPosition: "top", border: `3px solid ${T.violet}88` }} />
             </div>
-            {/* Floating badges — hidden on very small screens */}
-            {!isMobile && [
-              { label: "Verilog", pos: { top: 0, right: -10 },    color: T.violet },
-              { label: "ESP32",   pos: { bottom: 10, left: -20 }, color: T.cyan   },
-              { label: "FPGA",    pos: { bottom: 20, right: -15 },color: T.amber  },
+            {[
+              { label: "Verilog", pos: { top: 10, right: -10 },   color: T.violet },
+              { label: "ESP32",   pos: { bottom: 20, left: -24 }, color: T.cyan   },
+              { label: "FPGA",    pos: { bottom: 30, right: -18 },color: T.amber  },
             ].map(b => (
               <div key={b.label} style={{ position: "absolute", ...b.pos, padding: "4px 10px", borderRadius: 99, background: `${b.color}18`, border: `1px solid ${b.color}44`, fontSize: 10, fontFamily: "'JetBrains Mono',monospace", color: b.color, boxShadow: `0 0 12px ${b.color}33`, whiteSpace: "nowrap" }}>
                 {b.label}
@@ -507,70 +724,22 @@ function HeroSection({ scrollTo }) {
             ))}
           </div>
 
-          {/* Name plate */}
-          <NeonCard glow={T.violet} style={{ padding: "12px 22px", textAlign: "center" }}>
-            <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: 14, color: T.white }}>Abdul Hakeem A</div>
+          <NeonCard glow={T.violet} style={{ padding: "14px 26px", textAlign: "center" }}>
+            <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: 15, color: T.white }}>Abdul Hakeem A</div>
             <div style={{ fontSize: 11, color: T.muted, fontFamily: "'JetBrains Mono',monospace", marginTop: 3 }}>Sri Eshwar College of Engineering</div>
             <div style={{ fontSize: 10, color: T.violet, fontFamily: "'JetBrains Mono',monospace", marginTop: 2, letterSpacing: "0.08em" }}>B.E EEE · 2024–2028</div>
           </NeonCard>
-        </div>
-
-        {/* Text content — shows SECOND on mobile */}
-        <div style={{ order: isMobile ? 0 : 0, textAlign: isMobile ? "center" : "left" }}>
-          {/* Status badge */}
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 24, background: `linear-gradient(135deg, ${T.violet}18, ${T.magenta}10)`, border: `1px solid ${T.violet}44`, borderRadius: 99, padding: "6px 16px", animation: "border-glow 3s ease-in-out infinite" }}>
-            <span style={{ width: 7, height: 7, borderRadius: "50%", background: T.green, boxShadow: `0 0 10px ${T.green}`, display: "inline-block" }} />
-            <span style={{ fontSize: 10, fontFamily: "'JetBrains Mono',monospace", color: T.violet, letterSpacing: "0.12em" }}>OPEN TO INTERNSHIPS</span>
-          </div>
-
-          {/* Name */}
-          <h1 style={{ fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: "clamp(38px,6vw,70px)", lineHeight: 1.05, marginBottom: 4, color: T.white }}>Abdul</h1>
-          <h1 style={{ fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: "clamp(38px,6vw,70px)", lineHeight: 1.05, marginBottom: 20 }}><GlitchText>Hakeem</GlitchText></h1>
-
-          {/* Typed */}
-          <div style={{ fontSize: "clamp(14px,2vw,19px)", fontFamily: "'JetBrains Mono',monospace", color: T.cyan, marginBottom: 18, height: 28, display: "flex", alignItems: "center", justifyContent: isMobile ? "center" : "flex-start", gap: 4 }}>
-            <span style={{ color: T.white }}>// </span>{typed}
-            <span style={{ width: 2, height: "1.1em", background: T.cyan, display: "inline-block", animation: "blink 0.8s step-end infinite" }} />
-          </div>
-
-          {/* Bio */}
-          <p style={{ maxWidth: 480, margin: isMobile ? "0 auto 36px" : "0 0 36px", lineHeight: 1.8, color: "#6b7db3", fontSize: 14 }}>
-            Aspiring VLSI Engineer and EEE student at Sri Eshwar College of Engineering. Passionate about RTL Design, Verilog HDL, Digital Electronics, FPGA Development and Semiconductor Technology.
-          </p>
-
-          {/* CTAs */}
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 44, justifyContent: isMobile ? "center" : "flex-start" }}>
-            <a href="https://drive.google.com/file/d/1cmnYJTQfNyaIeKk7_wixxoWsoNOHYYwv/view?usp=drivesdk" style={{ padding: "12px 26px", borderRadius: 12, background: GRAD.primary, color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700, fontFamily: "'JetBrains Mono',monospace", boxShadow: `0 0 28px ${T.violet}55`, transition: "all 0.3s", display: "inline-block" }}
-              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = ""; }}
-            >⬇ Download Resume</a>
-            <button onClick={() => scrollTo("Contact")} style={{ padding: "12px 26px", borderRadius: 12, cursor: "pointer", background: "transparent", border: `1px solid ${T.cyan}44`, color: T.cyan, fontSize: 13, fontWeight: 700, fontFamily: "'JetBrains Mono',monospace", transition: "all 0.3s" }}
-              onMouseEnter={e => { e.currentTarget.style.background = `${T.cyan}12`; e.currentTarget.style.borderColor = T.cyan; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = `${T.cyan}44`; }}
-            >Contact Me →</button>
-          </div>
-
-          {/* Stats */}
-          <div style={{ display: "flex", gap: 0, justifyContent: isMobile ? "center" : "flex-start", maxWidth: isMobile ? 320 : "none", margin: isMobile ? "0 auto" : "0" }}>
-            {HERO_STATS.map(([value, label], i) => (
-              <div key={label} style={{ flex: 1, borderRight: i < HERO_STATS.length - 1 ? `1px solid ${T.violet}18` : "none", paddingRight: 16, paddingLeft: i > 0 ? 16 : 0 }}>
-                <div style={{ fontFamily: "'Clash Display',sans-serif", fontWeight: 700, fontSize: isMobile ? 22 : 28, background: i % 2 === 0 ? GRAD.primary : GRAD.cyber, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: 1 }}>{value}</div>
-                <div style={{ fontSize: 10, color: T.muted, letterSpacing: "0.08em", marginTop: 4 }}>{label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 
       {/* Scroll cue */}
       <div style={{ position: "absolute", bottom: 24, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: 0.45, zIndex: 1 }}>
-        <span style={{ fontSize: 9, fontFamily: "'JetBrains Mono',monospace", letterSpacing: "0.2em", color: T.muted }}>SCROLL</span>
+        <span style={{ fontSize: 9, fontFamily: "'JetBrains Mono',monospace", letterSpacing: "0.2em", color: T.muted }}>SCROLL DOWN</span>
         <div style={{ width: 1, height: 32, background: `linear-gradient(to bottom, ${T.violet}, transparent)` }} />
       </div>
     </section>
   );
 }
-
 // ── SKILLS SECTION ────────────────────────────────────────────────────────
 function SkillsSection() {
   return (
