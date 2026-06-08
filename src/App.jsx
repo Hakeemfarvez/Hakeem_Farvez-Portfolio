@@ -826,7 +826,7 @@ function ProjectsSection() {
 // ── LEARNING PLATFORMS SECTION ────────────────────────────────────────────
 function LearningPlatformsSection() {
   const platforms = [
-    { name: "HDLBits", desc: "Daily Verilog puzzles and small RTL challenges.", highlight: "HDL practice & RTL patterns", link: "https://hdlbits.01xz.net/wiki/Special:VlgStats/Me", icon: "🧠", color: T.violet },
+    { name: "HDLBits", desc: "Daily Verilog puzzles and small RTL challenges.", highlight: "HDL practice & RTL patterns", link: "https://hdlbits.01xz.net/wiki/Special:VlgStats/F7E0AB4BEE08F167", icon: "🧠", color: T.violet },
     { name: "GitHub", desc: "Projects & Source Code — Verilog RTL Projects", highlight: "Verilog RTL Projects", link: "https://github.com/Hakeemfarvez/Car-Parking-System-Verilog", icon: "💻", color: T.cyan },
     { name: "NPTEL", desc: "Electronics & Engineering Courses — Certified Learner", highlight: "Certified Learner", link: "#", icon: "📚", color: T.amber },
     { name: "Xilinx ISE", desc: "FPGA & RTL Development — FSM & Waveform Simulation", highlight: "FSM & Waveform Simulation", link: "#", icon: "🔧", color: T.green },
